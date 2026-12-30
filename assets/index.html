@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>NatEx Attendance</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="titlebar">
+    <div class="brand">NatEx Attendance</div>
+    <button id="exportBtn" class="export">Excel</button>
+  </div>
+  <div class="monthbar" id="monthbar">
+    <button id="prevM" class="nav">&#8249;</button>
+    <div id="monthLabel" class="month">January 2027</div>
+    <button id="nextM" class="nav">&#8250;</button>
+  </div>
+  <div class="tabs">
+    <button class="tab active" data-mode="today">Today</button>
+    <button class="tab" data-mode="work">Month Sheet</button>
+    <button class="tab" data-mode="ot">Over Time</button>
+    <button class="tab" data-mode="holidays">Holidays</button>
+  </div>
+  <div class="row head" id="colHead">
+    <div class="c nu">Nu</div>
+    <div class="c day">Day</div>
+    <div class="c week">Week</div>
+    <div class="c val" id="valHead">Attendance</div>
+    <div class="c reason">Reason</div>
+  </div>
+</header>
+<main id="rows"></main>
+<div class="summary" id="summary"></div>
+
+<div class="overlay" id="overlay">
+  <div class="sheet">
+    <div class="sheetHead">
+      <div id="editTitle">Day 1</div>
+      <button id="closeEdit" class="close">&#10005;</button>
+    </div>
+    <div class="sheetBody" id="editBody"></div>
+    <div class="sheetFoot">
+      <button id="clearRow" class="ghost">Clear day</button>
+      <button id="saveRow" class="primary">Save</button>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="otOverlay">
+  <div class="sheet">
+    <div class="sheetHead">
+      <div id="otTitle">Overtime reason</div>
+      <button id="otClose" class="close">&#10005;</button>
+    </div>
+    <div class="chips" id="otChips">
+      <button class="chip" data-r="parcel collection">parcel collection</button>
+      <button class="chip" data-r="parcel delivery">parcel delivery</button>
+      <button class="chip" data-r="other office work">other office work</button>
+    </div>
+    <label>Reason (required)</label>
+    <input type="text" id="otReason" placeholder="Type the reason or tap one above">
+    <button class="bigbtn" id="otConfirm">Start overtime</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="xlsx.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
